@@ -81,4 +81,6 @@ export async function deleteCustomer(id: string): Promise<void>{
 
     await CustomerRepository.deleteProfile(id)
 }
+
+
     
