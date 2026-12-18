@@ -5,20 +5,23 @@ import type {
     NextFunction
 } from "express";
 
-import type { ZodSchema } from "zod";
+import type { ZodType } from "zod";
 
-export function validate(schema: ZodSchema) {
+type ValidationTarget = "body" | "params" | "query";
 
+export function validate(
+    schema: ZodType,
+    target: ValidationTarget = "body"
+) {
     return (
         req: Request,
         res: Response,
         next: NextFunction
     ) => {
 
-        const result = schema.safeParse(req.body);
+        const result = schema.safeParse(req[target]);
 
         if (!result.success) {
-
             return res.status(400).json({
                 success: false,
                 message: "Validation failed",
@@ -27,10 +30,15 @@ export function validate(schema: ZodSchema) {
                     message: issue.message
                 }))
             });
-
         }
 
-        req.body = result.data;
+        if (target === "body") {
+            req.body = result.data;
+        }
+
+        if (target === "params") {
+            Object.assign(req.params, result.data);
+        }
 
         next();
     };

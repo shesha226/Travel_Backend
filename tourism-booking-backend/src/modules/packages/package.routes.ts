@@ -9,9 +9,18 @@ import * as PackageController from "./package.controller";
 
 const router = Router();
 
-router.get("/", PackageController.getAllPackages);
-router.get("/", PackageController.getPackageById);
-router.get("/", PackageController.getPackageBySlug);
+router.get("/",
+    PackageController.getAllPackages
+);
+
+router.get("/id",
+    PackageController.getPackageById
+);
+
+router.get(
+    "/slug/:slug",
+    PackageController.getPackageBySlug
+);
 router.post(
     "/",
     validate(createPackageSchema),
@@ -23,4 +32,5 @@ router.put(
     validate(updatePackageSchema),
     PackageController.updatePackage
 );
-router.delete("/", PackageController.deletePackage);
+router.delete("/",
+    PackageController.deletePackage);
